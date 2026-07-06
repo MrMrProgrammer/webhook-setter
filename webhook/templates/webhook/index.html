@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Webhook Setter Bot</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Vazirmatn',sans-serif;
+    background:#f5f7fb;
+    min-height:100vh;
+    padding:40px 20px;
+    color:#1e293b;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo{
+    width:72px;
+    height:72px;
+    margin:0 auto 20px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#7c3aed,#2563eb);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:32px;
+    box-shadow:0 10px 30px rgba(124,58,237,.25);
+}
+
+.header h1{
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#64748b;
+    font-size:16px;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    padding:35px;
+    box-shadow:
+        0 10px 40px rgba(15,23,42,.08);
+}
+
+.form-group{
+    margin-bottom:24px;
+    direction: ltr;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+    direction: rtl;
+}
+
+input,
+select{
+    width:100%;
+    height:58px;
+    border:1px solid #dbe4f0;
+    border-radius:14px;
+    padding:0 18px;
+    font-size:15px;
+    transition:.2s;
+    background:white;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#4f46e5;
+    box-shadow:0 0 0 4px rgba(79,70,229,.12);
+}
+
+.help{
+    margin-top:8px;
+    color:#94a3b8;
+    font-size:13px;
+    direction: rtl;
+}
+
+.submit-btn{
+    width:100%;
+    border:none;
+    height:60px;
+    border-radius:16px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:700;
+    color:white;
+    margin-top:10px;
+    background:linear-gradient(
+        135deg,
+        #7c3aed,
+        #2563eb
+    );
+    transition:.2s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+}
+
+.result-card{
+    margin-top:25px;
+    background:white;
+    border-radius:24px;
+    padding:25px;
+    box-shadow:
+        0 10px 40px rgba(15,23,42,.08);
+}
+
+.result-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.badge{
+    background:#22c55e;
+    color:white;
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+}
+
+pre{
+    background:#0f172a;
+    color:#e2e8f0;
+    padding:20px;
+    border-radius:16px;
+    overflow:auto;
+    direction:ltr;
+    text-align:left;
+}
+
+.icon{
+    font-size:28px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">⚡</div>
+
+        <h1>Webhook Setter Bot</h1>
+
+        <p>
+            توکن ربات و آدرس وب‌هوک را وارد کنید و با یک کلیک آن را تنظیم کنید.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>پلتفرم</label>
+                {{ form.platform }}
+            </div>
+
+            <div class="form-group">
+                <label>توکن ربات</label>
+                {{ form.token }}
+                <div class="help">
+                    توکن دریافتی از BotFather
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>آدرس وب‌هوک</label>
+                {{ form.webhook_url }}
+                <div class="help">
+                    مثال:
+                    https://example.com/webhook
+                </div>
+            </div>
+
+            <button class="submit-btn">
+                🚀 تنظیم وب‌هوک
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if result %}
+    <div class="result-card">
+
+        <div class="result-header">
+            <h3>نتیجه درخواست</h3>
+
+            <span class="badge">
+                SUCCESS
+            </span>
+        </div>
+
+        <pre>{{ result }}</pre>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
